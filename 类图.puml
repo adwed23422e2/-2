@@ -1,0 +1,73 @@
+@startuml
+
+' 设置主题和样式
+!theme plain
+skinparam {
+  ClassBackgroundColor White
+  ClassBorderColor Black
+  ClassFontSize 12
+  ArrowColor #003366
+}
+
+' 定义包和命名空间
+package "图书角管理系统" {
+
+  ' 定义类 - 使用水平布局
+  class 用户  {
+    == 属性 ==
+    - userId: String
+    - username: String
+    - password: String
+    - email: String
+    - phone: String
+    - userType: String
+    == 方法 ==
+    + register(): boolean
+    + login(): boolean
+    + updateProfile(): boolean
+  }
+
+  class 图书{
+    == 属性 ==
+    - bookId: String
+    - title: String
+    - author: String
+    - isbn: String
+    - publisher: String
+    - publishDate: Date
+    - totalCopies: int
+    - availableCopies: int
+    == 方法 ==
+    + addBook(): boolean
+    + updateBook(): boolean
+    + deleteBook(): boolean
+    + searchBook(): List<Book>
+  }
+
+  class 借阅记录 {
+    == 属性 ==
+    - recordId: String
+    - borrowDate: Date
+    - dueDate: Date
+    - returnDate: Date
+    - status: String
+    == 方法 ==
+    + borrowBook(): boolean
+    + returnBook(): boolean
+    + renewBook(): boolean
+  }
+}
+
+' 调整位置布局 - 水平排列
+用户 -[hidden]- 借阅记录
+借阅记录 -[hidden]- 图书
+
+' 定义关系 - 使用更清晰的箭头
+用户 "1" --> "0.*" 借阅记录 : "拥有\n(1对多)"
+图书 "1" --> "0.*" 借阅记录 : "被借阅\n(1对多)"
+
+
+
+
+
+@enduml
